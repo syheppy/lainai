@@ -1,0 +1,1375 @@
+@import "tailwindcss";
+
+html, body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  /* Creamy Romance Material / Extended Tokens */
+  --surface: #fff8f7;
+  --surface-dim: #e8d6d4;
+  --surface-bright: #fff8f7;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff0ef;
+  --surface-container: #fdeae8;
+  --surface-container-high: #f7e4e2;
+  --surface-container-highest: #f1dedc;
+  --on-surface: #231918;
+  --on-surface-variant: #554244;
+  --inverse-surface: #392e2d;
+  --inverse-on-surface: #ffedeb;
+  --outline: #887274;
+  --outline-variant: #dbc0c2;
+  --surface-tint: #9e3e51;
+  --primary-token: #9e3e51;
+  --on-primary: #ffffff;
+  --primary-container: #ff8a9e;
+  --on-primary-container: #782035;
+  --inverse-primary: #ffb2bc;
+  --secondary-token: #6a5d44;
+  --on-secondary: #ffffff;
+  --secondary-container: #f0ddbe;
+  --on-secondary-container: #6e6148;
+  --tertiary-token: #b0284b;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #ff8a9d;
+  --on-tertiary-container: #860030;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --primary-fixed: #ffd9dd;
+  --primary-fixed-dim: #ffb2bc;
+  --on-primary-fixed: #400013;
+  --on-primary-fixed-variant: #7f263b;
+  --secondary-fixed: #f3e0c1;
+  --secondary-fixed-dim: #d6c4a6;
+  --on-secondary-fixed: #231a07;
+  --on-secondary-fixed-variant: #51452e;
+  --tertiary-fixed: #ffd9dd;
+  --tertiary-fixed-dim: #ffb2bc;
+  --on-tertiary-fixed: #400012;
+  --on-tertiary-fixed-variant: #8f0935;
+  --background: #fff8f7;
+  --on-background: #231918;
+  --surface-variant: #f1dedc;
+
+  /* Palette Architecture Core Colors */
+  --peach-blossom: #FF8A9E;
+  --peach-blossom-hover: #FFA3B3;
+  --apricot-butter: #FFECCC;
+  --apricot-butter-border: #FDE2B3;
+  --strawberry-milk: #FF6584;
+  --cocoa-brown: #4A3E3D;
+  --cocoa-mist: #8C7B7A;
+  --whipped-cream: #FFFDF8;
+  --soft-blush: #FFF5F7;
+  --bisque-border: #F5E8E0;
+
+  /* Spacing System & Safe Area */
+  --android-safe-top: 0px;
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--android-safe-top, 0px));
+  --creamy-top-spacing: calc(var(--safe-top) + 20px);
+  --creamy-sticky-top: calc(var(--safe-top) + 10px);
+  --gutter: 1rem;
+  --gutter-sm: 0.75rem;
+  --margin: 1.25rem;
+  --margin-sm: 1rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Shadows */
+  --shadow-resting: 0 6px 20px -4px rgba(255, 138, 158, 0.12), 0 2px 6px -2px rgba(74, 62, 61, 0.04);
+  --shadow-floating: 0 14px 32px -6px rgba(255, 101, 132, 0.20), 0 4px 12px -2px rgba(74, 62, 61, 0.06);
+  --shadow-plush-inset: inset 0 2px 4px rgba(74, 62, 61, 0.08);
+  --shadow-focus-halo: 0 0 0 4px rgba(255, 138, 158, 0.18);
+
+  /* 120Hz Unified Motion Tokens & Physics Spring Curves */
+  --ease-spring-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pill-glide: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-badge-pop: linear(0, 0.42 14%, 0.88 34%, 1.07 54%, 1.02 74%, 1);
+
+
+  /* Fonts */
+  --font-display: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Be Vietnam Pro', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: clamp(10.5px, calc(100vw / 27.8), 14.4px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-y: auto;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--whipped-cream);
+  color: var(--cocoa-brown);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Exact Typography Classes from Creamy Romance Spec (rem-scaled against 16px baseline for narrow-screen parity) */
+.typo-display-lg {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 3rem;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.typo-headline-lg {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 2.5rem;
+  letter-spacing: -0.01em;
+}
+
+.typo-headline-lg-mobile {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 2.125rem;
+  letter-spacing: -0.01em;
+}
+
+.typo-headline-md {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.875rem;
+}
+
+.typo-headline-sm {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.625rem;
+}
+
+.typo-body-lg {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+.typo-body-md {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.typo-body-sm {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+.typo-label-lg {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.typo-label-md {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.typo-label-sm {
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 0.875rem;
+  letter-spacing: 0.04em;
+}
+
+/* Surfaces, Borders & Shadows */
+.creamy-canvas {
+  background-color: #FFFDF8;
+  background-image: 
+    radial-gradient(circle at 12% 8%, rgba(255, 236, 204, 0.35) 0%, transparent 38%),
+    radial-gradient(circle at 88% 16%, rgba(255, 138, 158, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(253, 234, 232, 0.45) 0%, transparent 50%);
+}
+
+.creamy-card {
+  background-color: #FFFFFF;
+  border: 1px solid #F5E8E0;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-resting);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.creamy-card-lg {
+  background-color: #FFFFFF;
+  border: 1px solid #F5E8E0;
+  border-radius: 2rem;
+  box-shadow: var(--shadow-resting);
+}
+
+.creamy-polaroid {
+  background-color: #FFFFFF;
+  border: 1px solid #F5E8E0;
+  border-radius: 1.5rem;
+  padding: 1.25rem 1.25rem 2.25rem 1.25rem;
+  box-shadow: var(--shadow-resting);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .creamy-polaroid:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.creamy-milestone-card {
+  background-color: #FFECCC;
+  border: 1px solid #FDE2B3;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-resting);
+}
+
+/* Buttons */
+.btn-love-primary {
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF8A9E 0%, #FF6584 100%);
+  color: #FFFDF8;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 18px -4px rgba(255, 101, 132, 0.35);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.btn-love-primary:hover {
+  opacity: 0.96;
+  box-shadow: 0 8px 22px -4px rgba(255, 101, 132, 0.44);
+}
+
+.btn-love-primary:active {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-plush-inset);
+}
+
+.btn-cozy-secondary {
+  border-radius: 9999px;
+  background-color: #FFECCC;
+  color: #4A3E3D;
+  border: 1px solid #FDE2B3;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.btn-cozy-secondary:hover {
+  background-color: #FDE2B3;
+}
+
+.btn-cozy-secondary:active {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-plush-inset);
+}
+
+.btn-ghost-ping {
+  border-radius: 9999px;
+  background-color: rgba(255, 138, 158, 0.08);
+  color: #FF8A9E;
+  border: 1px solid rgba(245, 232, 224, 0.9);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.btn-ghost-ping:hover {
+  background-color: rgba(255, 138, 158, 0.16);
+}
+
+.btn-ghost-ping:active {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-plush-inset);
+}
+
+/* Filter Chips */
+.chip-filter {
+  border-radius: 9999px;
+  background-color: #FFFDF8;
+  color: #4A3E3D;
+  border: 1px solid #F5E8E0;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0.02em;
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.chip-filter:hover {
+  border-color: #FFA3B3;
+  background-color: #FFF5F7;
+}
+
+.chip-filter-active {
+  border-radius: 9999px;
+  background-color: #FF8A9E;
+  color: #FFFFFF;
+  border: 1px solid #FF8A9E;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px -2px rgba(255, 138, 158, 0.35);
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+/* Input Fields */
+.creamy-input {
+  background-color: #FFFDF8;
+  border: 1.5px solid #F5E8E0;
+  border-radius: 1.5rem;
+  color: #4A3E3D;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+  outline: none;
+}
+
+.creamy-input::placeholder {
+  color: #8C7B7A;
+}
+
+.creamy-input:focus {
+  border-color: #FF8A9E;
+  box-shadow: 0 0 0 4px rgba(255, 138, 158, 0.18);
+}
+
+/* Marshmallow Switch */
+.marshmallow-switch-track {
+  background-color: #F5E8E0;
+  box-shadow: var(--shadow-plush-inset);
+  border-radius: 9999px;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marshmallow-switch-track-active {
+  background-color: #FFA3B3;
+  box-shadow: var(--shadow-plush-inset);
+  border-radius: 9999px;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marshmallow-switch-thumb {
+  background-color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgba(74, 62, 61, 0.14);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Bottom Liquid Glass Navigation Bar (Zero backdrop-filter GPU readback -> Locked 120fps on 2K screens) */
+.liquid-glass-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 248, 0.96) 0%,
+    rgba(255, 246, 248, 0.95) 52%,
+    rgba(255, 240, 214, 0.94) 100%
+  );
+  border: 1px solid rgba(245, 232, 224, 0.96);
+  box-shadow:
+    0 12px 28px -6px rgba(255, 101, 132, 0.18),
+    0 3px 10px -2px rgba(74, 62, 61, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1.5px rgba(255, 138, 158, 0.12);
+}
+
+.liquid-glass-pill-active {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 138, 158, 0.22) 0%,
+    rgba(255, 236, 204, 0.42) 100%
+  );
+  border: 1px solid rgba(255, 138, 158, 0.32);
+  box-shadow:
+    0 4px 14px -3px rgba(255, 101, 132, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+/* Translucent Hairline Frame */
+.hairline-frame {
+  border: 1px solid #F5E8E0;
+}
+
+.hairline-frame-translucent {
+  border: 1px solid rgba(245, 232, 224, 0.85);
+}
+
+/* Custom Scrollbar Hiding for Chip Rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile App Viewport Shell */
+.mobile-stage-backdrop {
+  background-color: #f7e4e2;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 236, 204, 0.7) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(255, 138, 158, 0.25) 0%, transparent 50%);
+}
+
+.mobile-app-frame {
+  width: 100%;
+  max-width: 430px;
+  flex-shrink: 0;
+  height: 100dvh;
+  margin: 0 auto;
+  background-color: #FFFDF8;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px -12px rgba(74, 62, 61, 0.16),
+    0 0 0 1px #F5E8E0;
+}
+
+@media (min-width: 500px) {
+  .mobile-stage-backdrop {
+    min-height: 100dvh;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #f7e4e2;
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(255, 236, 204, 0.65) 0%, transparent 45%),
+      radial-gradient(circle at 80% 85%, rgba(255, 138, 158, 0.24) 0%, transparent 50%);
+  }
+
+  .mobile-app-frame {
+    height: min(860px, calc(100dvh - 40px));
+    min-height: 680px;
+    border-radius: 3rem;
+    border: 6px solid #FFFDF8;
+    box-shadow:
+      0 28px 70px -12px rgba(158, 62, 81, 0.22),
+      0 8px 24px -4px rgba(74, 62, 61, 0.08),
+      0 0 0 1.5px #F5E8E0;
+  }
+}
+
+/* Smooth Page Transitions & Subtle Breathing Loading States */
+@keyframes creamyBreathePulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.996);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+}
+
+@keyframes creamyHeartBeat {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+.creamy-breathe-surface {
+  animation: creamyBreathePulse 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.creamy-breathe-hero {
+  background: linear-gradient(145deg, #FFF5F7 0%, #FFECCC 65%, #FFFDF8 100%);
+  animation: creamyBreathePulse 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.creamy-breathe-block {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 138, 158, 0.14) 0%,
+    rgba(253, 226, 179, 0.52) 50%,
+    rgba(255, 138, 158, 0.14) 100%
+  );
+  animation: creamyBreathePulse 1.6s ease-in-out infinite;
+}
+
+.creamy-breathe-pill {
+  background: linear-gradient(135deg, rgba(255, 138, 158, 0.28) 0%, rgba(255, 101, 132, 0.18) 100%);
+  animation: creamyBreathePulse 1.5s ease-in-out infinite;
+}
+
+.creamy-breathe-badge {
+  box-shadow: 0 4px 14px -3px rgba(255, 138, 158, 0.22);
+  animation: creamyBreathePulse 1.6s ease-in-out infinite;
+}
+
+.creamy-heart-pulse {
+  animation: creamyHeartBeat 1.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Dedicated compositor layer for fixed/sticky translucent chrome */
+.creamy-chrome-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout style;
+}
+
+/* Cached Primary Tabs: display:none fallback + content-visibility:hidden cache */
+@keyframes creamyFadeEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes creamyTabSlideEnter {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes creamyTabSlideForward {
+  from {
+    opacity: 0;
+    translate: 14px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes creamyTabSlideBackward {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes creamyBadgePop {
+  from {
+    opacity: 0;
+    scale: 0.55;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes creamySecondaryPushEnter {
+  from {
+    opacity: 0;
+    translate: 14px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes creamyPopEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.creamy-fade-enter {
+  animation: creamyFadeEnter 170ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.creamy-secondary-enter {
+  animation: creamySecondaryPushEnter 210ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.creamy-pop-enter {
+  animation: creamyPopEnter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 120Hz Independent Tab Scroll Viewports (display:none removes inactive tabs from layout/GPU while keeping React state mounted) */
+.creamy-tab-panel {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-inline: 1.25rem;
+  padding-top: calc(var(--safe-top, 0px) + 20px);
+  padding-bottom: 8rem;
+  display: none;
+}
+
+.creamy-tab-panel.is-active {
+  display: block;
+  z-index: 2;
+}
+
+.creamy-badge-pop {
+  animation: creamyBadgePop 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-timing-function: var(--ease-badge-pop);
+}
+
+/* Smooth @starting-style Mood Drawer (Compositor-Only Entry & Exit) */
+.creamy-mood-drawer {
+  display: none;
+  opacity: 0;
+  translate: 0 -8px;
+  transition-property: display, opacity, translate;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+}
+
+.creamy-mood-drawer.is-open {
+  display: block;
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  .creamy-mood-drawer.is-open {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+.creamy-mood-drawer-inner {
+  min-height: 0;
+}
+
+.creamy-scrollbar {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Avoid content-visibility: auto inside pre-mounted tab viewports to prevent Android WebView blank-tile flashes */
+.creamy-polaroid-deferred {
+}
+
+.creamy-month-deferred {
+}
+
+.creamy-chat-msg-deferred {
+}
+
+.creamy-coupon-deferred {
+}
+
+.creamy-list-row-deferred {
+}
+
+/* Rigid 120Hz scroll physics: do NOT shrink/un-tilt large Polaroids during touch-scroll start */
+.creamy-polaroid-card {
+  rotate: var(--polaroid-tilt, 0deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .creamy-polaroid-card {
+    transition:
+      scale 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      rotate 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .creamy-polaroid-card:active {
+    scale: 0.975;
+    rotate: 0deg;
+  }
+}
+
+.creamy-polaroid-card:focus-visible {
+  outline: 2px solid #9E3E51;
+  outline-offset: 3px;
+}
+
+/* Collapsible Monthly Journal Accordion (details + ::details-content) */
+.creamy-month-summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.creamy-month-summary::-webkit-details-marker {
+  display: none;
+}
+
+.creamy-month-chevron {
+  transform: rotate(-90deg);
+}
+
+.creamy-month-details[open] > .creamy-month-summary .creamy-month-chevron {
+  transform: rotate(0deg);
+}
+
+.creamy-month-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.creamy-month-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@starting-style {
+  .creamy-month-details[open]::details-content {
+    block-size: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .creamy-month-chevron {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .creamy-month-details::details-content {
+    transition-property: block-size, content-visibility, display, opacity;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-behavior: allow-discrete;
+    opacity: 1;
+  }
+
+  .creamy-month-details:not([open])::details-content {
+    opacity: 0;
+  }
+}
+
+/* Mobile Horizontal Filmstrip Carousel (Native Touch Snap + Scroll-Driven Scale) */
+.creamy-filmstrip-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding-inline: 9%;
+  padding-block: 6px 14px;
+  touch-action: manipulation;
+}
+
+.creamy-filmstrip-slide {
+  flex: 0 0 82%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+@keyframes creamyFilmSlideFocus {
+  0% {
+    scale: 0.91;
+    opacity: 0.78;
+  }
+  50% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 0.91;
+    opacity: 0.78;
+  }
+}
+
+@keyframes creamyPolaroidScrollIn {
+  from {
+    opacity: 0.85;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .creamy-filmstrip-track {
+    scroll-behavior: smooth;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .creamy-filmstrip-slide-inner {
+      animation: creamyFilmSlideFocus auto linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@supports not ((animation-timeline: view()) and (animation-range: entry)) {
+  .creamy-filmstrip-slide-inner {
+    scale: 0.94;
+    opacity: 0.84;
+    transition:
+      scale 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 200ms ease-out;
+  }
+
+  .creamy-filmstrip-slide.is-snapped .creamy-filmstrip-slide-inner {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+.creamy-coupon-card {
+  transition: border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .creamy-coupon-card {
+    transition:
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms ease;
+  }
+  .creamy-coupon-card:hover {
+    transform: translateY(-2px);
+  }
+  .creamy-coupon-card:active {
+    transform: scale(0.985);
+  }
+}
+
+/* Layer & Paint Isolation to prevent cascading reflows to downstream polaroid cards */
+.creamy-mood-card-isolated {
+  contain: paint;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.creamy-polaroid-wall-isolated {
+  contain: layout;
+}
+
+/* Freeze animations when page is in background to save 100% GPU/CPU cycles */
+html.app-hidden *,
+html.app-hidden ::before,
+html.app-hidden ::after {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   Site-Wide Festival & Anniversary Celebration Worlds (120Hz Zero-Jank)
+   Uses low-specificity :where([data-festival="..."]) selectors, color-scheme
+   isolation for gallery Polaroids, and compositor-only individual transforms.
+   ========================================================================== */
+
+@keyframes festivalFireworkRay {
+  0% {
+    opacity: 0;
+    translate: 0px 0px;
+    scale: 0.25;
+  }
+  16% {
+    opacity: 1;
+    scale: 1.25;
+  }
+  70% {
+    opacity: 0.94;
+    scale: 0.96;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--fw-tx, 0px) var(--fw-ty, 0px);
+    scale: 0.28;
+  }
+}
+
+@keyframes festivalFireworkCore {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  18% {
+    opacity: 0.95;
+    scale: 1.65;
+  }
+  100% {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+
+@keyframes festivalPetalFall {
+  0% {
+    opacity: 0;
+    translate: 0px -16px;
+    rotate: 0deg;
+    scale: 0.72;
+  }
+  12% {
+    opacity: 0.96;
+    scale: 1.04;
+  }
+  84% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--fall-drift, 0px) 98dvh;
+    rotate: 310deg;
+    scale: 0.8;
+  }
+}
+
+.creamy-festival-firework-dot {
+  translate: 0px 0px;
+  scale: 1;
+  opacity: 0;
+  animation: festivalFireworkRay 1380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: translate, scale, opacity;
+}
+
+.creamy-festival-firework-core {
+  scale: 1;
+  opacity: 0;
+  animation: festivalFireworkCore 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: scale, opacity;
+}
+
+.creamy-festival-petal {
+  translate: 0px 0px;
+  rotate: 0deg;
+  scale: 1;
+  opacity: 0;
+  animation-name: festivalPetalFall;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: forwards;
+  will-change: translate, rotate, scale, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   WORLD 1: MIDNIGHT VELVET & GOLD NEW YEAR ("冬夜星火 · 跨年烟火")
+   Full nocturnal transformation with WCAG AAA ivory/gold legibility and
+   explicit color-scheme: light preservation on physical Polaroid photo paper.
+   -------------------------------------------------------------------------- */
+.mobile-stage-backdrop[data-festival="newyear"] {
+  background-color: #090C1C;
+  background-image:
+    radial-gradient(circle at 22% 14%, rgba(92, 86, 184, 0.36) 0%, transparent 48%),
+    radial-gradient(circle at 80% 82%, rgba(235, 168, 92, 0.16) 0%, transparent 50%);
+}
+
+:where([data-festival="newyear"]).mobile-app-frame {
+  color-scheme: dark;
+  background-color: #11152D;
+  color: #FFF7EA;
+  border-color: rgba(242, 204, 132, 0.38);
+  box-shadow:
+    0 28px 72px -12px rgba(3, 5, 18, 0.72),
+    0 0 0 1px rgba(244, 206, 132, 0.28);
+}
+
+:where([data-festival="newyear"]).creamy-canvas,
+:where([data-festival="newyear"]) .creamy-canvas {
+  color-scheme: dark;
+  background-color: #11152D;
+  color: #FFF7EA;
+  background-image:
+    radial-gradient(120% 340px at 50% -10px, rgba(58, 62, 134, 0.56) 0%, rgba(34, 30, 68, 0.24) 55%, transparent 100%),
+    radial-gradient(circle at 86% 18%, rgba(246, 194, 108, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 18% 72%, rgba(212, 92, 138, 0.12) 0%, transparent 48%),
+    linear-gradient(180deg, #10142C 0%, #171A38 48%, #1E1A36 100%);
+}
+
+:where([data-festival="newyear"]) .creamy-card,
+:where([data-festival="newyear"]) .creamy-card-lg {
+  background-color: #1C2040;
+  border-color: rgba(244, 206, 132, 0.28);
+  color: #FFF7EA;
+  box-shadow:
+    0 12px 28px -10px rgba(4, 6, 20, 0.55),
+    inset 0 1px 0 rgba(255, 238, 198, 0.08);
+}
+
+:where([data-festival="newyear"]) .creamy-milestone-card {
+  background-color: #242449;
+  border-color: rgba(246, 206, 130, 0.42);
+  color: #FFF7EA;
+}
+
+:where([data-festival="newyear"]) .creamy-input {
+  background-color: #141833;
+  border-color: rgba(244, 206, 132, 0.34);
+  color: #FFF7EA;
+}
+
+:where([data-festival="newyear"]) .creamy-input::placeholder {
+  color: #9E96BD;
+}
+
+:where([data-festival="newyear"]) .hairline-frame {
+  border-color: rgba(244, 206, 132, 0.28);
+}
+
+:where([data-festival="newyear"]) .btn-love-primary {
+  background: linear-gradient(135deg, #F3C368 0%, #E58C56 52%, #E26B8F 100%);
+  color: #1C1324;
+  border-color: rgba(255, 238, 196, 0.55);
+  box-shadow: 0 8px 22px -6px rgba(244, 186, 94, 0.42);
+}
+
+/* Preserve physical Polaroid photo paper in warm luminous light-mode on the velvet desk */
+:where([data-festival="newyear"]) .creamy-polaroid-card {
+  color-scheme: light;
+  background-color: #FFFDF8;
+  color: #4A3E3D;
+  border-color: rgba(244, 208, 136, 0.72);
+  box-shadow:
+    0 16px 34px -10px rgba(3, 5, 18, 0.72),
+    0 0 0 1px rgba(248, 214, 146, 0.32);
+}
+
+:where([data-festival="newyear"]) .liquid-glass-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(22, 25, 54, 0.90) 0%,
+    rgba(31, 28, 62, 0.88) 54%,
+    rgba(42, 31, 64, 0.88) 100%
+  );
+  border-color: rgba(246, 206, 130, 0.42);
+  box-shadow:
+    0 16px 34px -6px rgba(3, 5, 18, 0.65),
+    inset 0 1px 1px rgba(255, 232, 182, 0.28),
+    inset 0 -1px 1.5px rgba(244, 194, 108, 0.14);
+}
+
+:where([data-festival="newyear"]) .liquid-glass-pill-active {
+  background: linear-gradient(
+    145deg,
+    rgba(248, 204, 118, 0.28) 0%,
+    rgba(232, 120, 162, 0.24) 100%
+  );
+  border-color: rgba(246, 208, 134, 0.55);
+  box-shadow:
+    0 4px 16px -3px rgba(246, 198, 108, 0.28),
+    inset 0 1px 1px rgba(255, 240, 204, 0.35);
+}
+
+/* Safe typography & nested card harmonization inside dark New Year world */
+:where([data-festival="newyear"]) .creamy-card :where(.typo-headline-sm, .typo-label-lg, .typo-body-md) {
+  color: #FFF7EA;
+}
+
+:where([data-festival="newyear"]) .creamy-card :where(.typo-body-sm) {
+  color: #C4BCE0;
+}
+
+:where([data-festival="newyear"]) .creamy-card [data-testid="font-scale-control"] {
+  background-color: #141836;
+  border-color: rgba(240, 202, 126, 0.34);
+}
+
+:where([data-festival="newyear"]) .creamy-card [data-testid="font-scale-control"] > div:nth-child(2) {
+  background-color: #1B1F42;
+  border-color: rgba(240, 202, 126, 0.25);
+}
+
+:where([data-festival="newyear"]) .creamy-card .divide-y > * {
+  border-color: rgba(240, 202, 126, 0.18);
+}
+
+:where([data-festival="newyear"]) .fest-ny-heading {
+  color: #FFF7EA;
+}
+:where([data-festival="newyear"]) .fest-ny-muted {
+  color: #C4BCE0;
+}
+:where([data-festival="newyear"]) .fest-ny-surface {
+  background: linear-gradient(155deg, #1E2246 0%, #24234A 100%);
+  border-color: rgba(244, 206, 132, 0.32);
+  color: #FFF7EA;
+}
+:where([data-festival="newyear"]) .fest-ny-subcard {
+  background-color: #161A36;
+  border-color: rgba(244, 206, 132, 0.26);
+  color: #FFF7EA;
+}
+:where([data-festival="newyear"]) .fest-ny-pill {
+  background-color: rgba(248, 206, 128, 0.14);
+  border-color: rgba(246, 206, 130, 0.38);
+  color: #FBE0A3;
+}
+:where([data-festival="newyear"]) .fest-secondary-header {
+  background: linear-gradient(to bottom, rgba(16, 20, 44, 0.96) 0%, rgba(16, 20, 44, 0.86) 72%, transparent 100%);
+}
+
+/* --------------------------------------------------------------------------
+   WORLD 2: PARISIAN BURGUNDY & CHAMPAGNE SILK ("巴黎火漆 · 红绒周年")
+   -------------------------------------------------------------------------- */
+.mobile-stage-backdrop[data-festival="anniversary"] {
+  background-color: #EBDBC5;
+  background-image:
+    radial-gradient(circle at 20% 14%, rgba(142, 42, 68, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 84%, rgba(224, 178, 98, 0.32) 0%, transparent 50%);
+}
+
+:where([data-festival="anniversary"]).creamy-canvas,
+:where([data-festival="anniversary"]) .creamy-canvas {
+  background-color: #FBF1E1;
+  background-image:
+    radial-gradient(125% 280px at 50% -18px, rgba(226, 176, 94, 0.34) 0%, rgba(176, 62, 92, 0.12) 52%, transparent 100%),
+    radial-gradient(circle at 88% 18%, rgba(242, 198, 124, 0.24) 0%, transparent 42%),
+    linear-gradient(180deg, #FBF0DE 0%, #FAF2E6 55%, #FFF9F0 100%);
+}
+
+:where([data-festival="anniversary"]) .creamy-card,
+:where([data-festival="anniversary"]) .creamy-card-lg {
+  background-color: #FFFBF4;
+  border-color: #E7C995;
+  box-shadow: 0 10px 26px -10px rgba(138, 62, 72, 0.14), 0 2px 6px -2px rgba(168, 124, 58, 0.08);
+}
+
+:where([data-festival="anniversary"]) .btn-love-primary {
+  background: linear-gradient(135deg, #8E2945 0%, #B73E5C 52%, #D4964B 100%);
+  box-shadow: 0 8px 20px -5px rgba(142, 41, 69, 0.38);
+}
+
+:where([data-festival="anniversary"]) .liquid-glass-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 249, 238, 0.92) 0%,
+    rgba(252, 238, 224, 0.88) 54%,
+    rgba(248, 228, 206, 0.86) 100%
+  );
+  border-color: rgba(218, 174, 102, 0.72);
+  box-shadow:
+    0 12px 28px -6px rgba(126, 46, 64, 0.20),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+}
+
+:where([data-festival="anniversary"]) .liquid-glass-pill-active {
+  background: linear-gradient(
+    145deg,
+    rgba(164, 52, 82, 0.18) 0%,
+    rgba(232, 184, 102, 0.36) 100%
+  );
+  border-color: rgba(212, 158, 82, 0.56);
+}
+
+/* --------------------------------------------------------------------------
+   WORLD 3: PATISSERIE BUTTERCREAM & BERRY PARTY ("法式糖霜 · 奶油生辰")
+   -------------------------------------------------------------------------- */
+.mobile-stage-backdrop[data-festival="birthday"] {
+  background-color: #FAE3C8;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 168, 184, 0.30) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(255, 208, 128, 0.42) 0%, transparent 50%);
+}
+
+:where([data-festival="birthday"]).creamy-canvas,
+:where([data-festival="birthday"]) .creamy-canvas {
+  background-color: #FFF5E4;
+  background-image:
+    radial-gradient(125% 270px at 50% -20px, rgba(255, 198, 118, 0.38) 0%, rgba(255, 158, 178, 0.18) 52%, transparent 100%),
+    radial-gradient(circle at 14% 78%, rgba(154, 214, 186, 0.14) 0%, transparent 40%),
+    linear-gradient(180deg, #FFF3DE 0%, #FFF7E9 56%, #FFFBF2 100%);
+}
+
+:where([data-festival="birthday"]) .creamy-card,
+:where([data-festival="birthday"]) .creamy-card-lg {
+  background-color: #FFFDF8;
+  border-color: #F2CFA2;
+}
+
+:where([data-festival="birthday"]) .btn-love-primary {
+  background: linear-gradient(135deg, #FF9966 0%, #FF6B8A 100%);
+  box-shadow: 0 8px 20px -5px rgba(255, 120, 116, 0.36);
+}
+
+:where([data-festival="birthday"]) .liquid-glass-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 250, 236, 0.92) 0%,
+    rgba(255, 240, 224, 0.88) 55%,
+    rgba(255, 232, 238, 0.86) 100%
+  );
+  border-color: rgba(242, 198, 134, 0.85);
+}
+
+:where([data-festival="birthday"]) .liquid-glass-pill-active {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 182, 108, 0.34) 0%,
+    rgba(255, 142, 168, 0.26) 100%
+  );
+  border-color: rgba(242, 168, 98, 0.54);
+}
+
+/* --------------------------------------------------------------------------
+   WORLD 4: KYOTO SAKURA WASHI STATIONERY ("京都樱花 · 百日信笺")
+   -------------------------------------------------------------------------- */
+.mobile-stage-backdrop[data-festival="milestone"] {
+  background-color: #F6DAE3;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 232, 210, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(255, 148, 178, 0.28) 0%, transparent 50%);
+}
+
+:where([data-festival="milestone"]).creamy-canvas,
+:where([data-festival="milestone"]) .creamy-canvas {
+  background-color: #FFF0F4;
+  background-image:
+    radial-gradient(125% 270px at 82% -10px, rgba(255, 156, 188, 0.30) 0%, rgba(255, 222, 174, 0.22) 55%, transparent 100%),
+    radial-gradient(circle at 12% 84%, rgba(255, 210, 224, 0.36) 0%, transparent 48%),
+    linear-gradient(180deg, #FFEEF3 0%, #FFF4F7 56%, #FFF9F5 100%);
+}
+
+:where([data-festival="milestone"]) .creamy-card,
+:where([data-festival="milestone"]) .creamy-card-lg {
+  background-color: #FFFDFB;
+  border-color: #F2C8D6;
+}
+
+:where([data-festival="milestone"]) .liquid-glass-nav {
+  border-color: rgba(242, 188, 206, 0.88);
+}
+
+:where([data-festival="milestone"]) .liquid-glass-pill-active {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 144, 178, 0.28) 0%,
+    rgba(255, 224, 174, 0.38) 100%
+  );
+  border-color: rgba(240, 152, 180, 0.52);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creamy-festival-firework-dot,
+  .creamy-festival-firework-core,
+  .creamy-festival-petal {
+    animation: none;
+    display: none;
+  }
+
+  .creamy-breathe-surface,
+  .creamy-breathe-hero,
+  .creamy-breathe-block,
+  .creamy-breathe-pill,
+  .creamy-breathe-badge,
+  .creamy-heart-pulse,
+  .creamy-float-a,
+  .creamy-float-b {
+    animation: none;
+  }
+
+  .creamy-tab-panel.is-active,
+  .creamy-tab-panel.is-active.creamy-tab-slide,
+  .creamy-tab-panel.is-active.creamy-tab-slide[data-tab-dir="forward"],
+  .creamy-tab-panel.is-active.creamy-tab-slide[data-tab-dir="backward"],
+  .creamy-tab-panel.is-active[data-tab-dir="forward"] .creamy-chat-directional-stage,
+  .creamy-tab-panel.is-active[data-tab-dir="backward"] .creamy-chat-directional-stage,
+  .creamy-secondary-enter,
+  .creamy-fade-enter,
+  .creamy-pop-enter,
+  .creamy-badge-pop {
+    animation: creamyFadeEnter 100ms ease-out;
+  }
+
+  .creamy-mood-drawer,
+  .creamy-mood-drawer.is-open {
+    translate: none;
+    transition-duration: 100ms;
+  }
+
+  .creamy-month-details::details-content,
+  .creamy-month-chevron,
+  .creamy-filmstrip-slide-inner,
+  .creamy-polaroid-card {
+    transition: none;
+  }
+
+  .creamy-filmstrip-slide-inner {
+    scale: 1;
+    opacity: 1;
+    animation: none;
+  }
+
+  .creamy-polaroid-reveal {
+    animation: none;
+    opacity: 1;
+    translate: none;
+  }
+
+  .liquid-glass-pill-slider {
+    transition-duration: 100ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @starting-style {
+    .creamy-mood-drawer.is-open {
+      translate: none;
+    }
+
+    .creamy-month-details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}

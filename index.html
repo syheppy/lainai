@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>方糖小馆 · 奶油恋爱手账</title>
+    <meta name="description" content="方糖小馆——温暖治愈系情侣共享回忆与生活手账空间，包含拍立得纪念墙、恋爱规划、私房方糖点单、云养萌宠与纪念日历。" />
+    <meta property="og:title" content="方糖小馆 · 奶油恋爱手账" />
+    <meta property="og:description" content="方糖小馆——温暖治愈系情侣共享回忆与生活手账空间，包含拍立得纪念墙、恋爱规划、私房方糖点单、云养萌宠与纪念日历。" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/app-icon.png" />
+    <style>
+      html{font-size:clamp(10.5px,calc(100vw / 27.8),14.4px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+      html,body{margin:0;padding:0;background:#FFFDF8;color:#4A3E3D;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+      .creamy-boot-shell{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 20px 32px;display:flex;flex-direction:column;gap:20px}
+      .creamy-boot-card{border-radius:24px;height:216px;background:linear-gradient(155deg,#FFF5F7 0%,#FFECCC 65%,#FFFDF8 100%);border:1px solid rgba(245,232,224,.9);animation:creamyBootPulse 1.5s ease-in-out infinite}
+      .creamy-boot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      .creamy-boot-tile{border-radius:20px;height:190px;background:#FFF7F4;border:1px solid rgba(242,230,224,.85);animation:creamyBootPulse 1.5s ease-in-out infinite}
+      @keyframes creamyBootPulse{0%,100%{opacity:.65}50%{opacity:1}}
+      @media (prefers-reduced-motion:reduce){.creamy-boot-card,.creamy-boot-tile{animation:none;opacity:.85}}
+    </style>
+    <script>
+      (function(){
+        var PRESET_SCALES={xs:0.88,sm:0.94,md:1.0,lg:1.08,xl:1.16};
+        function getUserScale(){
+          try{
+            var key=window.localStorage.getItem('creamy_font_scale_preset');
+            if(key&&PRESET_SCALES[key])return PRESET_SCALES[key];
+          }catch(e){}
+          return 1.0;
+        }
+        function calibrate(){
+          try{
+            var docEl=document.documentElement;
+            if(!docEl)return;
+            var vw=Math.min(window.innerWidth||390,430);
+            var basePx=Math.max(10.5,Math.min(14.4,vw/27.8));
+            basePx=Math.max(9.5,Math.min(17.5,basePx*getUserScale()));
+            var probe=document.createElement('div');
+            probe.style.cssText='position:fixed;top:-9999px;left:-9999px;visibility:hidden;pointer-events:none;font-size:16px;line-height:1;width:auto;height:auto;';
+            probe.textContent='M';
+            (document.body||docEl).appendChild(probe);
+            var computed=parseFloat(window.getComputedStyle(probe).fontSize)||16;
+            if(probe.parentNode)probe.parentNode.removeChild(probe);
+            var fontBoost=computed/16;
+            if(fontBoost>1.02&&fontBoost<2.5){
+              basePx=basePx/fontBoost;
+            }
+            docEl.style.fontSize=basePx.toFixed(3)+'px';
+          }catch(e){}
+        }
+        window.__creamyCalibrateScale=calibrate;
+        calibrate();
+        window.addEventListener('resize',calibrate,{passive:true});
+        window.addEventListener('pageshow',calibrate,{passive:true});
+        document.addEventListener('DOMContentLoaded',calibrate,{once:true});
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="creamy-boot-shell" aria-hidden="true">
+        <div class="creamy-boot-card"></div>
+        <div class="creamy-boot-grid">
+          <div class="creamy-boot-tile"></div>
+          <div class="creamy-boot-tile"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
